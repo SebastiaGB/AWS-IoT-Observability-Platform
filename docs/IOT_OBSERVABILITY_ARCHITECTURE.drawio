@@ -91,7 +91,7 @@
         <mxCell id="dba" parent="aza" style="swimlane;html=1;rounded=1;startSize=25;fillColor=#FFF8F2;strokeColor=#FF991F;fontColor=#7A4F01;fontFamily=Helvetica;fontSize=10;fontStyle=1;" value="PRIVATE DATABASE SUBNET A · 10.0.21.0/24" vertex="1">
           <mxGeometry height="125" width="474" x="18" y="320" as="geometry" />
         </mxCell>
-        <mxCell id="rds" parent="dba" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.rds;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#527FFF;fontColor=#172B4D;fontFamily=Helvetica;fontSize=9;" value="Amazon RDS for PostgreSQL&lt;br&gt;&lt;b&gt;Single-AZ instance&lt;/b&gt;&lt;br&gt;Private · TLS · 30-day retention" vertex="1">
+        <mxCell id="rds" parent="dba" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.rds;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#527FFF;fontColor=#172B4D;fontFamily=Helvetica;fontSize=9;" value="Amazon RDS for PostgreSQL&lt;br&gt;&lt;b&gt;Single-AZ instance&lt;/b&gt;" vertex="1">
           <mxGeometry height="60" width="60" x="195" y="35" as="geometry" />
         </mxCell>
         <mxCell id="azb" parent="vpc" style="swimlane;html=1;rounded=1;startSize=28;fillColor=#FFFFFF;strokeColor=#97A0AF;fontColor=#5E6C84;fontFamily=Helvetica;fontSize=11;fontStyle=1;" value="AVAILABILITY ZONE B" vertex="1">
@@ -103,14 +103,14 @@
         <mxCell id="grafana" parent="appb" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.fargate;html=1;align=center;fillColor=#FF9900;" value="" vertex="1">
           <mxGeometry height="66" width="66" x="120" y="85" as="geometry" />
         </mxCell>
-        <mxCell id="grafana-label" parent="appb" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#172B4D;fontFamily=Helvetica;fontSize=9;" value="ECS Fargate&lt;br&gt;&lt;b&gt;Grafana OSS&lt;/b&gt;" vertex="1">
-          <mxGeometry height="30" width="120" x="93" y="51" as="geometry" />
+        <mxCell id="grafana-label" parent="appb" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#172B4D;fontFamily=Helvetica;fontSize=10;fontStyle=1;" value="Grafana" vertex="1">
+          <mxGeometry height="24" width="50" x="188" y="106" as="geometry" />
         </mxCell>
         <mxCell id="sim" parent="appb" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.fargate;html=1;align=center;fillColor=#FF9900;" value="" vertex="1">
           <mxGeometry height="66" width="66" x="310" y="85" as="geometry" />
         </mxCell>
-        <mxCell id="sim-label" parent="appb" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#172B4D;fontFamily=Helvetica;fontSize=9;" value="ECS Fargate&lt;br&gt;&lt;b&gt;IoT Simulator&lt;/b&gt;" vertex="1">
-          <mxGeometry height="30" width="120" x="283" y="51" as="geometry" />
+        <mxCell id="sim-label" parent="appb" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontColor=#172B4D;fontFamily=Helvetica;fontSize=10;fontStyle=1;" value="IoT Simulator" vertex="1">
+          <mxGeometry height="24" width="68" x="238" y="106" as="geometry" />
         </mxCell>
         <mxCell id="single" parent="appb" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF4E5;strokeColor=#FFAB00;fontColor=#7A4F01;fontFamily=Helvetica;fontSize=9;" value="One task per ECS service · No application HA claimed" vertex="1">
           <mxGeometry height="36" width="420" x="25" y="195" as="geometry" />
@@ -143,21 +143,25 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e10" edge="1" parent="vpc" source="grafana" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=20;html=1;strokeColor=#FF8B00;fontColor=#A15C00;strokeWidth=2;endArrow=block;exitX=0.5;exitY=1;entryX=1;entryY=0.35;" target="rds" value="SQL metrics · TLS">
+        <mxCell id="e10" edge="1" parent="vpc" source="grafana" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=20;html=1;strokeColor=#FF8B00;fontColor=#A15C00;strokeWidth=2;endArrow=block;exitX=0.5;exitY=1;entryX=1;entryY=0.35;" target="rds" value="">
           <mxGeometry relative="1" y="-1" as="geometry">
             <mxPoint y="-10" as="offset" />
             <Array as="points">
-              <mxPoint x="736" y="350" />
+              <mxPoint x="736" y="270" />
+              <mxPoint x="590" y="270" />
+              <mxPoint x="590" y="350" />
               <mxPoint x="330" y="350" />
               <mxPoint x="330" y="424" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e11" edge="1" parent="vpc" source="sim" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=20;html=1;strokeColor=#FF8B00;fontColor=#A15C00;strokeWidth=2;endArrow=block;exitX=0.5;exitY=1;entryX=1;entryY=0.7;" target="rds" value="Measurements · TLS">
+        <mxCell id="e11" edge="1" parent="vpc" source="sim" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=20;html=1;strokeColor=#FF8B00;fontColor=#A15C00;strokeWidth=2;endArrow=block;exitX=0.5;exitY=1;entryX=1;entryY=0.7;" target="rds" value="">
           <mxGeometry relative="1" y="-1" as="geometry">
             <mxPoint y="-10" as="offset" />
             <Array as="points">
-              <mxPoint x="926" y="365" />
+              <mxPoint x="926" y="275" />
+              <mxPoint x="1045" y="275" />
+              <mxPoint x="1045" y="365" />
               <mxPoint x="350" y="365" />
               <mxPoint x="350" y="445" />
             </Array>
@@ -193,7 +197,7 @@
         </mxCell>
         <mxCell id="e12" edge="1" parent="aws" source="ecr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=20;html=1;strokeColor=#6554C0;fontColor=#403294;strokeWidth=2;endArrow=block;exitX=0;exitY=0.35;entryX=0.5;entryY=0;" target="grafana" value="Image pull">
           <mxGeometry relative="1" y="-1" as="geometry">
-            <mxPoint y="-10" as="offset" />
+            <mxPoint x="35" y="-10" as="offset" />
             <Array as="points">
               <mxPoint x="1180" y="323" />
               <mxPoint x="1180" y="430" />
@@ -203,7 +207,7 @@
         </mxCell>
         <mxCell id="e13" edge="1" parent="aws" source="ecr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=20;html=1;strokeColor=#6554C0;fontColor=#403294;strokeWidth=2;endArrow=block;exitX=0;exitY=0.65;entryX=0.5;entryY=0;" target="sim" value="Image pull">
           <mxGeometry relative="1" y="-1" as="geometry">
-            <mxPoint y="-10" as="offset" />
+            <mxPoint x="35" y="-10" as="offset" />
             <Array as="points">
               <mxPoint x="1160" y="351" />
               <mxPoint x="1160" y="450" />
@@ -211,7 +215,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e14" edge="1" parent="aws" source="backend" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=20;html=1;strokeColor=#DE350B;fontColor=#BF2600;strokeWidth=2;endArrow=block;exitX=0.5;exitY=0;entryX=0;entryY=0.25;" target="cw" value="Logs / metrics">
+        <mxCell id="e14" edge="1" parent="aws" source="backend" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=20;html=1;strokeColor=#DE350B;fontColor=#BF2600;strokeWidth=2;endArrow=block;exitX=0.5;exitY=0;entryX=0;entryY=0.25;" target="cw" value="">
           <mxGeometry relative="1" y="-1" as="geometry">
             <mxPoint y="-10" as="offset" />
             <Array as="points">
@@ -223,7 +227,7 @@
         </mxCell>
         <mxCell id="e14b" edge="1" parent="aws" source="sim" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=20;html=1;strokeColor=#DE350B;fontColor=#BF2600;strokeWidth=2;endArrow=block;exitX=1;exitY=0.35;entryX=0;entryY=0.75;" target="cw" value="Logs / metrics">
           <mxGeometry relative="1" y="-1" as="geometry">
-            <mxPoint y="-10" as="offset" />
+            <mxPoint x="55" y="-10" as="offset" />
             <Array as="points">
               <mxPoint x="1130" y="492" />
               <mxPoint x="1130" y="540" />
@@ -232,7 +236,7 @@
         </mxCell>
         <mxCell id="e14c" edge="1" parent="aws" source="grafana" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=20;html=1;strokeColor=#DE350B;fontColor=#BF2600;strokeWidth=2;endArrow=block;exitX=0.25;exitY=0;entryX=0;entryY=0.5;" target="cw" value="Logs / metrics">
           <mxGeometry relative="1" y="-1" as="geometry">
-            <mxPoint y="-10" as="offset" />
+            <mxPoint x="55" y="-10" as="offset" />
             <Array as="points">
               <mxPoint x="770" y="440" />
               <mxPoint x="1110" y="440" />
@@ -319,7 +323,7 @@
             <mxPoint y="-10" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e6" edge="1" parent="1" source="cf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=20;html=1;strokeColor=#0065FF;fontColor=#0065FF;strokeWidth=2;endArrow=block;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" target="alb" value="CloudFront VPC Origin">
+        <mxCell id="e6" edge="1" parent="1" source="cf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=20;html=1;strokeColor=#0065FF;fontColor=#0065FF;strokeWidth=2;endArrow=block;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" target="alb" value="">
           <mxGeometry relative="1" y="-1" as="geometry">
             <mxPoint y="-12" as="offset" />
             <Array as="points">
