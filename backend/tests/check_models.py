@@ -1,7 +1,7 @@
 from sqlalchemy.orm import configure_mappers
 
-from app.database.base import Base
-import app.models
+from iot_common.database.base import Base
+import iot_common.models
 
 
 def check_models():

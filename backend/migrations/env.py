@@ -2,10 +2,10 @@ from logging.config import fileConfig
 
 from alembic import context
 
-from app.database.base import Base
-from app.database.connection import DATABASE_URL, engine
+from iot_common.database.base import Base
+from iot_common.database.connection import DATABASE_URL, engine
 
-import app.models
+import iot_common.models
 
 
 config = context.config

@@ -2,8 +2,8 @@ from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import delete
 
-from app.database.connection import SessionLocal
-from app.models import RoomMetric, ServerMetric
+from iot_common.database.connection import SessionLocal
+from iot_common.models import RoomMetric, ServerMetric
 
 
 RETENTION_DAYS = 30

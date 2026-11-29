@@ -1,5 +1,5 @@
-from app.database.connection import SessionLocal
-from app.models import Room, Server
+from iot_common.database.connection import SessionLocal
+from iot_common.models import Room, Server
 
 
 INITIAL_SERVERS = [

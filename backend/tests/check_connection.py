@@ -1,6 +1,6 @@
 from sqlalchemy import text
 
-from app.database.connection import engine
+from iot_common.database.connection import engine
 
 
 def check_connection():
