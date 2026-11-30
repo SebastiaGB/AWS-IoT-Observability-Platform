@@ -1,0 +1,26 @@
+from enum import StrEnum
+
+
+class IncidentType(StrEnum):
+    CPU_OVERLOAD = "CPU_OVERLOAD"
+    RAM_OVERLOAD = "RAM_OVERLOAD"
+    STORAGE_FULL = "STORAGE_FULL"
+    SERVER_DOWN = "SERVER_DOWN"
+    COOLING_FAILURE = "COOLING_FAILURE"
+    HIGH_HUMIDITY = "HIGH_HUMIDITY"
+    POWER_FAILURE = "POWER_FAILURE"
+
+
+SERVER_INCIDENT_TYPES = (
+    IncidentType.CPU_OVERLOAD,
+    IncidentType.RAM_OVERLOAD,
+    IncidentType.STORAGE_FULL,
+    IncidentType.SERVER_DOWN,
+)
+
+
+ROOM_INCIDENT_TYPES = (
+    IncidentType.COOLING_FAILURE,
+    IncidentType.HIGH_HUMIDITY,
+    IncidentType.POWER_FAILURE,
+)
